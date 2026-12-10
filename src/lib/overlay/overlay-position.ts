@@ -2,7 +2,7 @@ import { ElementRef } from '@angular/core';
 import type { ConnectionPosition } from './connection-position';
 import type { HorizontalConnectionPos } from './horizontal-connection-pos';
 import type { VerticalConnectionPos } from './vertical-connection-pos';
-import { hubFitsInViewport, hubViewportOf } from './viewport-fit';
+import { hubClampToViewport, hubFitsInViewport, hubViewportOf } from './viewport-fit';
 
 /**
  * Positions an overlay container relative to an origin element.
@@ -120,10 +120,15 @@ export class OverlayPosition {
 			}
 		}
 
-		// If no position fits perfectly, use the first one
+		// No candidate fits: keep the first one's side, but slide it along the inline axis until it is
+		// on screen. A wide panel hung from a trigger in the middle of a phone toolbar overflows on
+		// one edge whichever way it aligns, and no flip cures that. The block axis is left alone: the
+		// panel caps its own height, and moving it up would cover the trigger.
 		if (this._positions.length > 0) {
 			const coords = this._calculatePosition(originRect, overlayElement, this._positions[0], isRtl);
-			this._applyPosition(overlayElement, coords, this._positions[0]);
+			const viewport = hubViewportOf(overlayElement);
+			const x = viewport ? hubClampToViewport(coords, overlayElement.getBoundingClientRect(), viewport).x : coords.x;
+			this._applyPosition(overlayElement, { x, y: coords.y }, this._positions[0]);
 		}
 	}
 

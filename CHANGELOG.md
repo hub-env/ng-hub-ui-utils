@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [22.24.1] - 2026-12-10
+
+### Fixed
+
+- **An overlay that fits on no side is slid back on screen.** When none of its positions fits, the overlay falls back to the first one, which could leave it hanging off the inline edge: a 330 px panel opened from a bell in the middle of a phone toolbar lost its left side. The fallback now moves it along the inline axis until it is inside the viewport, keeping the side it was given. The block axis is untouched, because moving the panel up would cover its trigger.
+
 ## [22.24.0] - 2026-11-24
 
 ### Added

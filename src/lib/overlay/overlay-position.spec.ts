@@ -133,6 +133,26 @@ describe('OverlayPosition direction awareness', () => {
 	});
 });
 
+describe('OverlayPosition when no candidate fits', () => {
+	afterEach(() => {
+		document.body.querySelectorAll('div').forEach((node) => node.remove());
+	});
+
+	it('slides the first candidate back inside the viewport instead of hanging off the inline edge', () => {
+		// An end-aligned panel wider than the space before its trigger: x would be 300 - 400 = -100.
+		const origin = makeOrigin('ltr', {});
+		const overlay = makeOverlay(400, 100);
+
+		new OverlayPosition()
+			.flexibleConnectedTo(origin)
+			.withPositions([{ originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top' }])
+			.apply(overlay);
+
+		expect(overlay.style.left).toBe('0px');
+		expect(overlay.style.top).toBe('80px');
+	});
+});
+
 describe('OverlayPosition position change callback', () => {
 	afterEach(() => {
 		document.body.querySelectorAll('div').forEach((node) => node.remove());
