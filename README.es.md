@@ -1182,4 +1182,4 @@ SOFTWARE.
 
 ⭐ **Si te gusta este proyecto, ¡no olvides darle una estrella en GitHub!**
 
-[![GitHub stars](https://img.shields.io/github/stars/hub-env/hub-ui.svg?style=social&label=Star)](https://github.com/hub-env/hub-ui)
+[![GitHub stars](https://img.shields.io/github/stars/hub-env/ng-hub-ui-paginable.svg?style=social&label=Star)](https://github.com/hub-env/ng-hub-ui-paginable)
